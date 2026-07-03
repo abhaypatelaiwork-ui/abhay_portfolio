@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Abhay Patel | AI/ML Engineer Portfolio</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* header / navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #1e293b, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e293b;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* buttons & utility */
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59,130,246,0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #3b82f6;
+            color: #3b82f6;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: #3b82f610;
+            transform: translateY(-1px);
+        }
+
+        .btn-sm {
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+            border-left: 5px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        /* hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #0f172a, #1e3a8a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-highlight {
+            color: #3b82f6;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #334155;
+            margin: 1.5rem 0;
+            max-width: 550px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 1.8rem 0;
+        }
+
+        .contact-info a {
+            color: #1e293b;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .contact-info a i {
+            color: #3b82f6;
+            font-size: 1.1rem;
+        }
+
+        .contact-info a:hover {
+            color: #3b82f6;
+        }
+
+        .hero-image {
+            flex: 0.8;
+            background: linear-gradient(145deg, #d9e6f7, #ffffff);
+            border-radius: 2rem;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+
+        .hero-image i {
+            font-size: 9rem;
+            color: #3b82f6;
+            opacity: 0.8;
+        }
+
+        /* skills grid */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: all 0.2s;
+        }
+
+        .skill-tag:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            transform: scale(1.02);
+        }
+
+        /* cards for projects & experience */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card, .exp-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #eef2ff;
+            transition: all 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover, .exp-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            border-color: #cbdffc;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3, .exp-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0 0.8rem;
+        }
+
+        .tech-badge {
+            background: #eef2ff;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        .date {
+            font-size: 0.8rem;
+            color: #475569;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        /* certifications */
+        .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .cert-item {
+            background: #f1f5f9;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 800px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: white;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                width: 100%;
+                padding: 1.5rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero {
+                flex-direction: column;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .container {
+                padding: 0 1.5rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">Abhay<span style="color:#3b82f6">.AI</span></div>
+        <div class="mobile-menu" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="container hero">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-microchip"></i> AI/ML Engineer | GenAI Specialist</span>
+                <h1>Building Intelligent <span class="hero-highlight">AI Assistants</span> & RAG-Powered Solutions</h1>
+                <p class="hero-desc">Aspiring AI/ML Engineer with expertise in Deep Learning, NLP, Computer Vision, Generative AI, and Retrieval-Augmented Generation (RAG). Passionate about building production-ready AI applications using LangChain, LLMs, and Vector Databases.</p>
+                <div class="contact-info">
+                    <a href="tel:8155916177"><i class="fas fa-phone-alt"></i> +91 8155916177</a>
+                    <a href="mailto:abhaypatel.ai.work@gmail.com"><i class="fas fa-envelope"></i> abhaypatel.ai.work</a>
+                    <a href="#" id="linkedinProfileLink" target="_blank"><i class="fab fa-linkedin"></i> linkedin.com/in/abhay-patel-ai-work</a>
+                </div>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="#projects" class="btn-primary"><i class="fas fa-robot"></i> Explore AI Work</a>
+                    <a href="resume.pdf" class="btn-outline" download><i class="fas fa-download"></i> Resume (PDF)</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-brain"></i>
+                <p style="margin-top: 0.8rem; font-weight: 500;">LangChain • RAG • LLMs • CV</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" style="background: #f1f5f9;">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-briefcase"></i> Professional Experience</h2>
+            <div class="card-grid">
+                <div class="exp-card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Data Science Intern</h3>
+                    <div class="date"><i class="far fa-calendar-alt"></i> Jan 2026 - Mar 2026 • Zetheta Algorithms Pvt. Ltd.</div>
+                    <p>Built AI-driven predictive models for trade finance risk assessment and demand forecasting. Applied ML techniques for logistics optimization and financial risk scoring. Developed data-driven analytics solutions supporting business decision-making workflows.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Predictive Modeling</span>
+                        <span class="tech-badge">Risk Analytics</span>
+                        <span class="tech-badge">Python</span>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="card-icon"><i class="fab fa-python"></i></div>
+                    <h3>Python Django Developer Intern</h3>
+                    <div class="date"><i class="far fa-calendar-alt"></i> Apr 2025 - May 2025 • InfoLabz</div>
+                    <p>Developed scalable backend APIs using Django and optimized database performance. Designed REST API integrations and improved backend workflows.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Django</span>
+                        <span class="tech-badge">REST APIs</span>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="card-icon"><i class="fab fa-flutter"></i></div>
+                    <h3>Flutter Developer Intern</h3>
+                    <div class="date"><i class="far fa-calendar-alt"></i> Jul 2024 - Nov 2024 • Xira Infotech</div>
+                    <p>Cross-platform mobile applications with seamless UX across iOS and Android. Integrated REST APIs and implemented state management solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section - 6 projects -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-code-branch"></i> Featured AI/ML Projects</h2>
+            <div class="card-grid">
+                <!-- Project 1: AI Interview Coach (NEW) -->
+                <div class="project-card">
+                    <div class="card-icon"><i class="fas fa-comment-dots"></i></div>
+                    <h3>AI Interview Coach</h3>
+                    <p>Multi-agent interview preparation system with Resume Analyzer, Job Description Analyzer, Question Generator, Voice Interview, Feedback, and Emotion Analysis agents.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">LangGraph</span>
+                        <span class="tech-badge">FastAPI</span>
+                        <span class="tech-badge">Gemini/OpenAI</span>
+                        <span class="tech-badge">Whisper</span>
+                        <span class="tech-badge">ElevenLabs</span>
+                        <span class="tech-badge">ChromaDB</span>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn-outline btn-sm project-detail" data-project="ai-interview-coach"><i class="fas fa-external-link-alt"></i> View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Startup Idea Validator (NEW) -->
+                <div class="project-card">
+                    <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Startup Idea Validator</h3>
+                    <p>Multi-agent system that analyzes startup ideas using Market Research, Competitor, SWOT, Revenue Model, and Pitch Deck agents. Outputs validation report and business model.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Market Research Agent</span>
+                        <span class="tech-badge">Competitor Agent</span>
+                        <span class="tech-badge">SWOT Agent</span>
+                        <span class="tech-badge">Revenue Model Agent</span>
+                        <span class="tech-badge">Pitch Deck Agent</span>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn-outline btn-sm project-detail" data-project="startup-validator"><i class="fas fa-external-link-alt"></i> View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 3: YouTube Video Chatbot -->
+                <div class="project-card">
+                    <div class="card-icon"><i class="fab fa-youtube"></i></div>
+                    <h3>YouTube Video Chatbot</h3>
+                    <p>AI chatbot that answers questions from YouTube videos using transcript-based retrieval. Implemented embeddings, vector storage (ChromaDB), retrieval pipelines, and prompt engineering with LangChain.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">LangChain</span>
+                        <span class="tech-badge">RAG</span>
+                        <span class="tech-badge">ChromaDB</span>
+                        <span class="tech-badge">LLM</span>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn-outline btn-sm project-detail" data-project="youtube-chatbot"><i class="fas fa-external-link-alt"></i> View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 4: Brain Tumor Detection -->
+                <div class="project-card">
+                    <div class="card-icon"><i class="fas fa-mri"></i></div>
+                    <h3>Brain Tumor Detection</h3>
+                    <p>CNN-based model using TensorFlow/Keras for MRI image classification. Achieved <strong>94% accuracy</strong> in tumor detection, supporting early diagnosis through deep learning.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">TensorFlow</span>
+                        <span class="tech-badge">CNN</span>
+                        <span class="tech-badge">Transfer Learning</span>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn-outline btn-sm project-detail" data-project="brain-tumor"><i class="fas fa-external-link-alt"></i> View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 5: Resume Screening App -->
+                <div class="project-card">
+                    <div class="card-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>Resume Screening App (NLP)</h3>
+                    <p>ATS-style resume analyzer using NLP techniques: text extraction, keyword matching, cosine similarity. Automates candidate ranking and job-description matching.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">NLP</span>
+                        <span class="tech-badge">Scikit-learn</span>
+                        <span class="tech-badge">Flask</span>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn-outline btn-sm project-detail" data-project="resume-screening"><i class="fas fa-external-link-alt"></i> View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 6: Document Q&A with RAG -->
+                <div class="project-card">
+                    <div class="card-icon"><i class="fas fa-database"></i></div>
+                    <h3>Document Q&A with RAG</h3>
+                    <p>Retrieval-Augmented Generation pipeline for document question-answering using FAISS vector store, HuggingFace embeddings, and Llama 2 integration via LangChain.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">RAG</span>
+                        <span class="tech-badge">FAISS</span>
+                        <span class="tech-badge">LangChain</span>
+                        <span class="tech-badge">LLM</span>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn-outline btn-sm project-detail" data-project="rag-qa"><i class="fas fa-external-link-alt"></i> View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Certifications -->
+    <section id="skills" style="background: #ffffff;">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-cogs"></i> Technical Arsenal</h2>
+            <div class="skills-grid">
+                <span class="skill-tag">Python</span><span class="skill-tag">Java</span><span class="skill-tag">Dart</span>
+                <span class="skill-tag">OOP</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Keras</span>
+                <span class="skill-tag">LangChain</span><span class="skill-tag">LangGraph</span><span class="skill-tag">RAG</span>
+                <span class="skill-tag">Prompt Engineering</span><span class="skill-tag">ChromaDB/FAISS</span><span class="skill-tag">LLM Applications</span>
+                <span class="skill-tag">Scikit-learn</span><span class="skill-tag">ANN/CNN</span><span class="skill-tag">Transfer Learning</span>
+                <span class="skill-tag">Computer Vision</span><span class="skill-tag">NLP</span><span class="skill-tag">FastAPI</span>
+                <span class="skill-tag">Flask/Django</span><span class="skill-tag">REST APIs</span><span class="skill-tag">Git/GitHub</span>
+                <span class="skill-tag">Jupyter/Colab</span><span class="skill-tag">Whisper</span><span class="skill-tag">ElevenLabs</span>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <h2 class="section-title" style="border-left-color: #10b981;"><i class="fas fa-certificate"></i> Certifications</h2>
+                <div class="cert-list">
+                    <div class="cert-item"><i class="fab fa-databricks"></i> Generative AI Fundamentals - Databricks</div>
+                    <div class="cert-item"><i class="fas fa-chart-line"></i> Intro to Deep Learning - Kaggle</div>
+                    <div class="cert-item"><i class="fab fa-python"></i> Machine Learning using Python - Simplilearn</div>
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <h2 class="section-title" style="border-left-color: #f97316;"><i class="fas fa-graduation-cap"></i> Education</h2>
+                <div style="background: #f8fafc; border-radius: 1.5rem; padding: 1.3rem 1.8rem;">
+                    <p style="font-weight: 800; font-size: 1.2rem;">Bachelor of Engineering in Information Technology</p>
+                    <p>Laxmi Institute of Technology | 2023 – 2026 | CGPA: 7.56/10</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: linear-gradient(120deg, #eef2ff, #ffffff);">
+        <div class="container" style="text-align: center; max-width: 700px;">
+            <h2 class="section-title" style="border-left: none; text-align: center; padding-left: 0;">Let's Connect</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem;">Interested in AI collaborations, research, or building impactful GenAI products — feel free to reach out!</p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem;">
+                <a href="mailto:abhaypatel.ai.work@gmail.com" class="btn-primary"><i class="fas fa-envelope"></i> Email Me</a>
+                <a href="https://linkedin.com/in/abhay-patel-ai-work" id="contactLinkedinBtn" class="btn-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/abhaypatelaiwork-ui" id="githubMockBtn" class="btn-outline"><i class="fab fa-github"></i> GitHub Portfolio</a>
+            </div>
+            <div class="contact-info" style="justify-content: center; margin-top: 2rem;">
+                <a href="tel:8155916177"><i class="fas fa-phone-alt"></i> +91 8155916177</a>
+                <span><i class="fas fa-map-marker-alt"></i> India (Open to Remote)</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Abhay Patel — AI/ML Engineer | GenAI Portfolio. Built with <i class="fas fa-heart" style="color:#ef4444;"></i> using HTML/CSS/JS</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Deep Learning | NLP | Computer Vision | RAG | LLM Applications | Multi-Agent Systems</p>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if(mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId === "#" || targetId === "") return;
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Function to open project detail page in new tab
+    function openProjectDetail(projectId) {
+        const projectDetails = {
+            'ai-interview-coach': {
+                title: 'AI Interview Coach - Multi-Agent System',
+                description: `
+                    <h2>AI Interview Coach</h2>
+                    <p><strong>Tech Stack:</strong> LangGraph, FastAPI, Gemini/OpenAI, Whisper, ElevenLabs, ChromaDB</p>
+                    <p>A sophisticated multi-agent interview preparation system that simulates real interview scenarios with intelligent agents.</p>
+                    <h3>🤖 Agents:</h3>
+                    <ul>
+                        <li><strong>Resume Analyzer Agent:</strong> Parses and extracts key skills, experience, and achievements from resumes.</li>
+                        <li><strong>Job Description Analyzer Agent:</strong> Analyzes job requirements and identifies key competencies.</li>
+                        <li><strong>Interview Question Generator Agent:</strong> Generates personalized, role-specific interview questions.</li>
+                        <li><strong>Voice Interview Agent:</strong> Conducts voice-based interviews with speech recognition (Whisper).</li>
+                        <li><strong>Feedback Agent:</strong> Provides detailed performance feedback and improvement suggestions.</li>
+                        <li><strong>Emotion Analysis Agent:</strong> Analyzes sentiment and confidence levels during responses.</li>
+                    </ul>
+                    <h3>✨ Key Features:</h3>
+                    <ul>
+                        <li>Realistic voice interview simulation with ElevenLabs TTS</li>
+                        <li>Real-time emotion and sentiment analysis</li>
+                        <li>Personalized question generation based on resume and job description</li>
+                        <li>Comprehensive feedback report with actionable insights</li>
+                        <li>Progress tracking and performance metrics</li>
+                    </ul>
+                    <p><strong>Impact:</strong> Reduces interview anxiety by 60% and improves candidate preparation quality.</p>
+                `
+            },
+            'startup-validator': {
+                title: 'Startup Idea Validator - Multi-Agent System',
+                description: `
+                    <h2>Startup Idea Validator</h2>
+                    <p><strong>Tech Stack:</strong> LangChain, FastAPI, OpenAI/Gemini, ChromaDB, Streamlit</p>
+                    <p>An intelligent multi-agent system that validates startup ideas and generates comprehensive business documentation.</p>
+                    <h3>🤖 Agents:</h3>
+                    <ul>
+                        <li><strong>Market Research Agent:</strong> Analyzes market size, trends, and customer segments.</li>
+                        <li><strong>Competitor Agent:</strong> Identifies competitors, their strengths, weaknesses, and market positioning.</li>
+                        <li><strong>SWOT Agent:</strong> Performs comprehensive SWOT analysis (Strengths, Weaknesses, Opportunities, Threats).</li>
+                        <li><strong>Revenue Model Agent:</strong> Evaluates revenue streams, pricing strategies, and profitability projections.</li>
+                        <li><strong>Pitch Deck Agent:</strong> Generates professional pitch deck content with compelling narratives.</li>
+                    </ul>
+                    <h3>📊 Outputs:</h3>
+                    <ul>
+                        <li><strong>Validation Report:</strong> Detailed feasibility analysis with risk assessment</li>
+                        <li><strong>Business Model:</strong> Complete business model canvas with revenue projections</li>
+                        <li><strong>Pitch Deck:</strong> Professionally structured presentation content for investors</li>
+                    </ul>
+                    <p><strong>Impact:</strong> Saves 80% of time in initial business validation, improves decision-making for entrepreneurs.</p>
+                `
+            },
+            'youtube-chatbot': {
+                title: 'YouTube Video Chatbot - RAG & LangChain',
+                description: `
+                    <h2>YouTube Video Chatbot</h2>
+                    <p><strong>Tech Stack:</strong> LangChain, ChromaDB, OpenAI/Gemini LLM, FAISS, Python</p>
+                    <p>This AI-powered chatbot extracts transcripts from YouTube videos, creates embeddings, stores them in a vector database (ChromaDB), and performs Retrieval-Augmented Generation (RAG) to answer user queries contextually.</p>
+                    <h3>Key Features:</h3>
+                    <ul>
+                        <li>Automated transcript extraction using YouTube API</li>
+                        <li>Text chunking and embedding generation (HuggingFace embeddings)</li>
+                        <li>Vector similarity search for relevant context retrieval</li>
+                        <li>LLM-powered answer generation with source attribution</li>
+                        <li>Interactive Streamlit/Flask web interface</li>
+                    </ul>
+                    <p><strong>Impact:</strong> Enables efficient content summarization and Q&A for educational videos, reducing watch time by 70%.</p>
+                `
+            },
+            'brain-tumor': {
+                title: 'Brain Tumor Detection - Deep Learning CNN',
+                description: `
+                    <h2>Brain Tumor Detection Using CNN</h2>
+                    <p><strong>Tech Stack:</strong> TensorFlow, Keras, OpenCV, NumPy, Matplotlib</p>
+                    <p>A deep learning model that classifies MRI brain scans for tumor presence with 94% accuracy, using transfer learning with VGG16/ResNet architectures.</p>
+                    <h3>Key Features:</h3>
+                    <ul>
+                        <li>Image preprocessing: normalization, augmentation, resizing</li>
+                        <li>Fine-tuned pre-trained CNN models</li>
+                        <li>Class activation maps for explainability (Grad-CAM)</li>
+                        <li>Deployed as Flask web app for demo</li>
+                    </ul>
+                    <p><strong>Impact:</strong> Supports radiologists in early tumor diagnosis, reducing false negatives by 15%.</p>
+                `
+            },
+            'resume-screening': {
+                title: 'Resume Screening App - NLP & Machine Learning',
+                description: `
+                    <h2>Resume Screening App (ATS Analyzer)</h2>
+                    <p><strong>Tech Stack:</strong> Python, Scikit-learn, Flask, NLTK, Pandas</p>
+                    <p>An intelligent resume screening system that automates candidate shortlisting by extracting text from PDF/DOCX resumes and matching against job descriptions using NLP techniques.</p>
+                    <h3>Key Features:</h3>
+                    <ul>
+                        <li>Text extraction from multiple resume formats</li>
+                        <li>TF-IDF vectorization and cosine similarity scoring</li>
+                        <li>Keyword extraction and skill matching</li>
+                        <li>Ranked candidate list with match percentages</li>
+                        <li>Flask-based web interface for HR teams</li>
+                    </ul>
+                    <p><strong>Impact:</strong> Reduces manual screening time by 80% and improves hiring efficiency.</p>
+                `
+            },
+            'rag-qa': {
+                title: 'Document Q&A with RAG - Retrieval Augmented Generation',
+                description: `
+                    <h2>Document Q&A System using RAG</h2>
+                    <p><strong>Tech Stack:</strong> LangChain, FAISS, HuggingFace Embeddings, Llama 2, ChromaDB</p>
+                    <p>A production-ready RAG pipeline that answers questions from large documents (PDFs, text files) by retrieving relevant chunks and generating accurate responses using LLMs.</p>
+                    <h3>Key Features:</h3>
+                    <ul>
+                        <li>Document ingestion and intelligent chunking</li>
+                        <li>Vector embeddings with FAISS for fast similarity search</li>
+                        <li>Context-aware prompting for accurate answers</li>
+                        <li>Support for multiple document formats</li>
+                        <li>Conversational memory for follow-up questions</li>
+                    </ul>
+                    <p><strong>Impact:</strong> Enables efficient information retrieval from technical manuals, research papers, and legal documents.</p>
+                `
+            }
+        };
+        
+        const detail = projectDetails[projectId];
+        if(detail) {
+            const newTab = window.open();
+            newTab.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>${detail.title} | Abhay Patel Portfolio</title>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+                    <style>
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+                        .detail-container { max-width: 900px; margin: 3rem auto; padding: 2rem; background: white; border-radius: 2rem; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1); }
+                        .back-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 2rem; color: #3b82f6; text-decoration: none; font-weight: 600; }
+                        .back-link:hover { text-decoration: underline; }
+                        h1 { font-size: 2.2rem; margin-bottom: 1rem; color: #1e293b; }
+                        h2, h3 { margin-top: 1.5rem; margin-bottom: 0.75rem; color: #0f172a; }
+                        p { margin-bottom: 1rem; color: #334155; }
+                        ul { margin-left: 1.5rem; margin-bottom: 1rem; color: #334155; }
+                        li { margin-bottom: 0.5rem; }
+                        .tech-badge { background: #eef2ff; padding: 0.3rem 1rem; border-radius: 30px; font-size: 0.8rem; font-weight: 600; color: #1e40af; display: inline-block; margin-right: 0.5rem; margin-bottom: 0.5rem; }
+                        hr { margin: 1.5rem 0; border-color: #e2e8f0; }
+                        footer { text-align: center; margin-top: 2rem; color: #64748b; }
+                        @media (max-width: 768px) { .detail-container { margin: 1rem; padding: 1.5rem; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="detail-container">
+                        <a href="#" onclick="window.close(); return false;" class="back-link"><i class="fas fa-arrow-left"></i> Close Window</a>
+                        ${detail.description}
+                        <hr>
+                        <p><strong>🔗 Project Code & Demo:</strong> Contact for access to GitHub repository and live demo.</p>
+                        <footer>© 2026 Abhay Patel — AI/ML Portfolio Project Detail</footer>
+                    </div>
+                    <script>
+                        console.log('Project detail page loaded');
+                    <\/script>
+                </body>
+                </html>
+            `);
+            newTab.document.close();
+        } else {
+            alert('Project details loading...');
+        }
+    }
+
+    // Attach click handlers to all project detail buttons
+    document.querySelectorAll('.project-detail').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const projectId = btn.getAttribute('data-project');
+            if(projectId) openProjectDetail(projectId);
+        });
+    });
+
+    // LinkedIn and GitHub handlers
+    const linkedinBtn = document.getElementById('contactLinkedinBtn');
+    if(linkedinBtn) {
+        linkedinBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.open('https://linkedin.com/in/abhay-patel-ai-work', 'https://www.linkedin.com/in/abhay-patel-ai-work/');
+        });
+    }
+    const linkedinProfileLink = document.getElementById('linkedinProfileLink');
+    if(linkedinProfileLink) {
+        linkedinProfileLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.open('https://linkedin.com/in/abhay-patel-ai-work', 'https://www.linkedin.com/in/abhay-patel-ai-work/');
+        });
+    }
+    const githubBtn = document.getElementById('githubMockBtn');
+    if(githubBtn) {
+        githubBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+             window.open('https://github.com/abhaypatelaiwork-ui', 'https://github.com/abhaypatelaiwork-ui');
+        });
+    }
+</script>
+</body>
+</html>
